@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#16834a">
+  <title>BANANA PAY — Admin Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 29c8 8 21 7 29-3 3-4 4-8 3-12-5 7-12 10-22 9-5 0-8 2-10 6Z" fill="#f7d94c"/><path d="M8 29c8 8 21 7 29-3" fill="none" stroke="#16834a" stroke-width="3" stroke-linecap="round"/><path d="M37 13l4 1-1 4" fill="none" stroke="#16834a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span>BANANA<span class="brand-pay">PAY</span><small>ADMINISTRATION PORTAL</small></span>
+    </a>
+    <div class="top-actions"><span class="admin-pill">ADMIN · DEMO</span><a class="text-button" href="index.html">Customer website ↗</a></div>
+  </header>
+  <main>
+    <section class="app-view">
+      <div class="welcome-row"><div><span class="eyebrow">CONTROL CENTRE</span><h1>Admin dashboard</h1><p class="muted">Manage demo customers, deposit requests and simulated balances.</p></div><button class="outline-btn" id="adminLogoutBtn">Log out</button></div>
+      <div id="adminLogin" class="admin-login panel">
+        <span class="eyebrow">RESTRICTED DEMO AREA</span><h2>Administrator sign in</h2>
+        <p class="muted">Prototype credentials: <b>admin</b> / <b>banana123</b></p>
+        <form id="adminLoginForm"><label>Username<input id="adminUser" required value="admin"></label><label>Password<input id="adminPass" type="password" required placeholder="Enter demo password"></label><button class="primary-btn" type="submit">Open admin dashboard →</button></form>
+      </div>
+      <div id="adminContent" class="hidden">
+        <div class="stats-grid">
+          <div class="stat-card"><span>Total demo customers</span><strong id="statCustomers">0</strong><small>Registered profiles</small></div>
+          <div class="stat-card"><span>Pending deposits</span><strong id="statPending">0</strong><small>Awaiting review</small></div>
+          <div class="stat-card"><span>Simulated wallet funds</span><strong id="statFunds">Rs. 0</strong><small>Across demo wallets</small></div>
+        </div>
+        <section class="panel admin-add-panel">
+          <div class="panel-heading"><div><span class="eyebrow">DIRECT WALLET CREDIT</span><h3>Add money to a customer</h3></div><span class="action-icon green">＋</span></div>
+          <p class="muted">Enter a customer's registered phone number. Their demo account name will appear automatically.</p>
+          <form id="adminAddMoneyForm" class="add-money-form">
+            <label>Customer phone number<input id="addPhone" required inputmode="tel" placeholder="Enter registered phone number"></label>
+            <label>Customer name<input id="addName" readonly placeholder="Customer name will appear here"></label>
+            <label>Amount to add (Rs.)<input id="addAmount" type="number" min="1" step="1" required placeholder="e.g. 500"></label>
+            <label>Note (optional)<input id="addNote" maxlength="100" placeholder="Admin wallet credit"></label>
+            <button class="primary-btn" type="submit" id="addMoneyBtn" disabled>Send & add to wallet →</button>
+          </form>
+          <p class="modal-note">This adds simulated demo credit only. No real money is transferred.</p>
+        </section>
+        <div class="admin-grid">
+          <section class="panel"><div class="panel-heading"><div><span class="eyebrow">REVIEW QUEUE</span><h3>Deposit requests</h3></div></div><div id="adminDeposits" class="table-wrap"></div></section>
+          <section class="panel"><div class="panel-heading"><div><span class="eyebrow">USER DIRECTORY</span><h3>Demo customers</h3></div></div><div id="adminCustomers" class="table-wrap"></div></section>
+        </div>
+        <section class="panel admin-transactions"><div class="panel-heading"><div><span class="eyebrow">AUDIT TRAIL</span><h3>All transactions</h3></div></div><div id="adminTransactions" class="table-wrap"></div></section>
+      </div>
+      <div class="disclaimer">BANANA PAY is an educational wallet simulation. Admin actions update local demo data only.</div>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <footer><span>© 2026 BANANA PAY · ADMIN DEMO</span><a class="admin-footer-link" href="index.html">Back to customer website</a></footer>
+  <script src="admin.js"></script>
+</body>
+</html>
